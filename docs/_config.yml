@@ -1,9 +1,6 @@
-# This theme is based on https://github.com/jekyll/minima
-# Please refer above link to know the available configurations
-
-title: ""
+title: "RV32IM Pipelined Processor"
 remote_theme: cepdnaclk/eYY-project-theme
-description: ""
+description: "CO5020 Advanced Computer Architecture | Group 04 | University of Peradeniya"
 markdown: kramdown
 
 kramdown:

@@ -1,0 +1,19 @@
+# Simulation outputs
+/build/
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.v.out
+
+# Test tooling and local configuration
+__pycache__/
+.venv/
+.env
+.vscode/
+.idea/
+*.drawio.bkp
+*.drawio.dtmp
+.DS_Store
+Thumbs.db

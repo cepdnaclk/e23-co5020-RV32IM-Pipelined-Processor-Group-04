@@ -1,0 +1,432 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg viewBox="0 0 2400 1696" width="2400" height="1696" xmlns="http://www.w3.org/2000/svg" role="img" xml:space="preserve" aria-label="RV32IM five-stage pipeline with datapath, control and hazards">
+  <title>RV32IM pipeline | Datapath and control</title>
+  <rect x="0" y="0" width="2400" height="1696" fill="#FFFFFF" />
+  <rect x="60" y="50" width="14" height="25" rx="0" fill="#006F66" stroke="none" stroke-width="2" />
+  <text x="91" y="69.55" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#122D46" font-weight="bold" text-anchor="start">CO502    /    PROCESSOR DESIGN</text>
+  <text x="559" y="69.55" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#006F66" font-weight="bold" text-anchor="start">PHASE 1     /     ACTIVITY 2</text>
+  <text x="2340" y="69.36" font-family="Consolas, monospace" font-size="23" fill="#486478" font-weight="bold" text-anchor="end">RV32IM     /     04</text>
+  <polyline points="60,95 2340,95" fill="none" stroke="#D4E1E8" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" />
+  <text x="60" y="172.27" font-family="Arial, Helvetica, sans-serif" font-size="62" fill="#122D46" font-weight="bold" text-anchor="start">Datapath and control</text>
+  <polyline points="1035,154 1107,154" fill="none" stroke="#294D69" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1113,154 1098,160.6 1098,147.4" fill="#294D69" />
+  <text x="1129" y="161.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#294D69" font-weight="bold" text-anchor="start">Data</text>
+  <polyline points="1272,154 1344,154" fill="none" stroke="#69449E" stroke-width="4" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1350,154 1335,160.6 1335,147.4" fill="#69449E" />
+  <text x="1366" y="161.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#69449E" font-weight="bold" text-anchor="start">Control</text>
+  <polyline points="1568,154 1640,154" fill="none" stroke="#006F66" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1646,154 1631,160.6 1631,147.4" fill="#006F66" />
+  <text x="1662" y="161.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#006F66" font-weight="bold" text-anchor="start">Forwarding</text>
+  <polyline points="1938,154 2010,154" fill="none" stroke="#AE450D" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2016,154 2001,160.6 2001,147.4" fill="#AE450D" />
+  <text x="2032" y="161.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#AE450D" font-weight="bold" text-anchor="start">Redirect / trap</text>
+  <rect x="60" y="209" width="325" height="58" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="82" y="247.26" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#FFFFFF" font-weight="bold" text-anchor="start">IF</text>
+  <text x="363" y="246.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#FFFFFF" font-weight="normal" text-anchor="end">Fetch</text>
+  <rect x="447" y="209" width="418" height="58" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="469" y="247.26" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#FFFFFF" font-weight="bold" text-anchor="start">ID</text>
+  <text x="843" y="246.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#FFFFFF" font-weight="normal" text-anchor="end">Decode</text>
+  <rect x="927" y="209" width="684" height="58" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="949" y="247.26" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#FFFFFF" font-weight="bold" text-anchor="start">EX</text>
+  <text x="1589" y="246.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#FFFFFF" font-weight="normal" text-anchor="end">Execute</text>
+  <rect x="1673" y="209" width="344" height="58" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="1695" y="247.26" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#FFFFFF" font-weight="bold" text-anchor="start">MEM</text>
+  <text x="1995" y="246.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#FFFFFF" font-weight="normal" text-anchor="end">Memory</text>
+  <rect x="2079" y="209" width="261" height="58" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="2101" y="247.26" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#FFFFFF" font-weight="bold" text-anchor="start">WB</text>
+  <text x="2318" y="246.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#FFFFFF" font-weight="normal" text-anchor="end">Write back</text>
+  <rect x="394" y="470" width="44" height="773" rx="4" fill="#E8F2F8" stroke="#294D69" stroke-width="2.6" />
+  <rect x="348" y="447" width="136" height="44" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="416" y="476.2" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">IF / ID</text>
+  <polyline points="402,1243 416,1226 430,1243" fill="none" stroke="#294D69" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" />
+  <text x="416" y="562.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">V</text>
+  <rect x="874" y="470" width="44" height="773" rx="4" fill="#E8F2F8" stroke="#294D69" stroke-width="2.6" />
+  <rect x="828" y="447" width="136" height="44" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="896" y="476.2" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ID / EX</text>
+  <polyline points="882,1243 896,1226 910,1243" fill="none" stroke="#294D69" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" />
+  <text x="896" y="562.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">V</text>
+  <rect x="1620" y="470" width="44" height="773" rx="4" fill="#E8F2F8" stroke="#294D69" stroke-width="2.6" />
+  <rect x="1574" y="447" width="136" height="44" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="1642" y="476.2" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">EX / MEM</text>
+  <polyline points="1628,1243 1642,1226 1656,1243" fill="none" stroke="#294D69" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" />
+  <text x="1642" y="562.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">V</text>
+  <rect x="2026" y="470" width="44" height="773" rx="4" fill="#E8F2F8" stroke="#294D69" stroke-width="2.6" />
+  <rect x="1980" y="447" width="136" height="44" rx="6" fill="#122D46" stroke="none" stroke-width="2" />
+  <text x="2048" y="476.2" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">MEM / WB</text>
+  <polyline points="2034,1243 2048,1226 2062,1243" fill="none" stroke="#294D69" stroke-width="2.6" stroke-dasharray="none" stroke-linejoin="round" />
+  <text x="2048" y="562.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">V</text>
+  <polyline points="2280,1038 2338,1038 2338,314 713,314 713,659" fill="none" stroke="#006F66" stroke-width="4.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="713,665 706.4,649.6 719.6,649.6" fill="#006F66" />
+  <rect x="1326.89404296875" y="300" width="686.2119140625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1670" y="321.36" font-family="Consolas, monospace" font-size="23" fill="#006F66" font-weight="bold" text-anchor="middle">WB to ID   /   wb_data[31:0]  +  wb_rd[4:0]  +  wb_we</text>
+  <polyline points="1450,550 1450,365 105,365 105,659" fill="none" stroke="#AE450D" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="105,665 98.4,650 111.6,650" fill="#AE450D" />
+  <rect x="910.126953125" y="351" width="167.74609375" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="994" y="372.36" font-family="Consolas, monospace" font-size="23" fill="#AE450D" font-weight="bold" text-anchor="middle">target[31:0]</text>
+  <polyline points="1544,550 1544,406 198,406 198,659" fill="none" stroke="#AE450D" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="198,665 191.4,651 204.6,651" fill="#AE450D" />
+  <rect x="786.4208984375" y="392" width="415.158203125" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="994" y="413.04" font-family="Consolas, monospace" font-size="22" fill="#AE450D" font-weight="bold" text-anchor="middle">redirect  /  taken branch or jump</text>
+  <polyline points="334,519 388,519" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="394,519 379.6,525.6 379.6,512.4" fill="#294D69" />
+  <polyline points="438,519 868,519" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="874,519 859.6,525.6 859.6,512.4" fill="#294D69" />
+  <polyline points="918,519 1614,519" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1620,519 1605.6,525.6 1605.6,512.4" fill="#294D69" />
+  <polyline points="1664,519 2020,519" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2026,519 2011.6,525.6 2011.6,512.4" fill="#294D69" />
+  <polyline points="2070,519 2138,519" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2144,519 2129.6,525.6 2129.6,512.4" fill="#294D69" />
+  <polyline points="373,603 388,603" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="394,603 379.6,609.6 379.6,596.4" fill="#294D69" />
+  <polyline points="438,603 868,603" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="874,603 859.6,609.6 859.6,596.4" fill="#294D69" />
+  <polyline points="918,603 1172,603" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1178,603 1163.6,609.6 1163.6,596.4" fill="#294D69" />
+  <rect x="527.68115234375" y="505" width="50.6376953125" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="553" y="525.72" font-family="Consolas, monospace" font-size="21" fill="#294D69" font-weight="bold" text-anchor="middle">pc4</text>
+  <rect x="533.4541015625" y="589" width="39.091796875" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="553" y="609.72" font-family="Consolas, monospace" font-size="21" fill="#294D69" font-weight="bold" text-anchor="middle">pc</text>
+  <rect x="1104.68115234375" y="505" width="50.6376953125" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1130" y="525.72" font-family="Consolas, monospace" font-size="21" fill="#294D69" font-weight="bold" text-anchor="middle">pc4</text>
+  <rect x="1819.68115234375" y="505" width="50.6376953125" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1845" y="525.72" font-family="Consolas, monospace" font-size="21" fill="#294D69" font-weight="bold" text-anchor="middle">pc4</text>
+  <polyline points="354,519 354,577 152,577 152,659" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="152,665 145.4,650.6 158.6,650.6" fill="#294D69" />
+  <ellipse cx="354.0" cy="519.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <polyline points="364,731 373,731 373,603 270,603 270,561" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="270,555 276.6,569.4 263.4,569.4" fill="#294D69" />
+  <ellipse cx="373.0" cy="603.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <polyline points="373,731 373,850 285,850 285,897" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="285,903 278.4,888.6 291.6,888.6" fill="#294D69" />
+  <ellipse cx="373.0" cy="731.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <polyline points="225,731 253,731" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="259,731 244.6,737.6 244.6,724.4" fill="#294D69" />
+  <rect x="243" y="483" width="91" height="72" rx="8" fill="#FFFFFF" stroke="#294D69" stroke-width="2.7" />
+  <text x="288.5" y="528.6" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#294D69" font-weight="bold" text-anchor="middle">+ 4</text>
+  <rect x="76" y="665" width="149" height="131" rx="8" fill="#FFFFFF" stroke="#294D69" stroke-width="2.7" />
+  <text x="150.5" y="723.42" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#294D69" font-weight="bold" text-anchor="middle">Next PC</text>
+  <text x="150.5" y="752.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">1   0   S</text>
+  <rect x="259" y="675" width="105" height="112" rx="8" fill="#E8F2F8" stroke="#294D69" stroke-width="2.7" />
+  <text x="311.5" y="724.6" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#294D69" font-weight="bold" text-anchor="middle">PC</text>
+  <text x="311.5" y="753.72" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">reg</text>
+  <polyline points="83,1150 64,1150 64,824 311,824 311,793" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="311,787 317.6,801 304.4,801" fill="#69449E" />
+  <rect x="136.88427734375" y="810" width="68.2314453125" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="171" y="830.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">pc_en</text>
+  <text x="191" y="883.04" font-family="Consolas, monospace" font-size="22" fill="#294D69" font-weight="bold" text-anchor="middle">pc[31:0]</text>
+  <rect x="90" y="903" width="260" height="140" rx="8" fill="#F3F7FA" stroke="#294D69" stroke-width="2.7" />
+  <text x="220.0" y="949.58" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#294D69" font-weight="bold" text-anchor="middle">Instruction ROM</text>
+  <text x="220.0" y="980.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">addr = pc</text>
+  <text x="220.0" y="1012.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">read 32 bits</text>
+  <polyline points="350,973 388,973" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="394,973 379.6,979.6 379.6,966.4" fill="#294D69" />
+  <rect x="83" y="1092" width="274" height="119" rx="8" fill="#F0ECFA" stroke="#69449E" stroke-width="2.7" />
+  <text x="220.0" y="1127.73" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#69449E" font-weight="bold" text-anchor="middle">IF controls</text>
+  <text x="220.0" y="1158.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">ifid_en  /  kill</text>
+  <text x="220.0" y="1190.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">reset PC = 0</text>
+  <polyline points="357,1150 388,1150" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="394,1150 380,1156.6 380,1143.4" fill="#69449E" />
+  <polyline points="438,973 544,973" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="550,973 535.6,979.6 535.6,966.4" fill="#294D69" />
+  <polyline points="484,973 484,758 544,758" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="550,758 535.6,764.6 535.6,751.4" fill="#294D69" />
+  <polyline points="484,973 484,1150 544,1150" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="550,1150 535.6,1156.6 535.6,1143.4" fill="#294D69" />
+  <polyline points="484,867 868,867" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="874,867 859.6,873.6 859.6,860.4" fill="#294D69" />
+  <ellipse cx="484.0" cy="973.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <ellipse cx="484.0" cy="867.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <rect x="530.544921875" y="853" width="268.91015625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="665" y="873.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">rs1, rs2, rd  /  5 each</text>
+  <rect x="550" y="665" width="276" height="173" rx="8" fill="#E8F2F8" stroke="#294D69" stroke-width="2.7" />
+  <text x="688.0" y="709.76" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#294D69" font-weight="bold" text-anchor="middle">Register file</text>
+  <text x="688.0" y="741.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">32 x 32   /   x0 = 0</text>
+  <text x="688.0" y="775.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">2 reads, 1 write</text>
+  <text x="688.0" y="809.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">WB bypass in ID</text>
+  <text x="518" y="718.08" font-family="Consolas, monospace" font-size="19" fill="#294D69" font-weight="bold" text-anchor="middle">rs1</text>
+  <text x="518" y="744.08" font-family="Consolas, monospace" font-size="19" fill="#294D69" font-weight="bold" text-anchor="middle">rs2</text>
+  <text x="849" y="669.08" font-family="Consolas, monospace" font-size="19" fill="#294D69" font-weight="bold" text-anchor="middle">r1</text>
+  <text x="849" y="782.08" font-family="Consolas, monospace" font-size="19" fill="#294D69" font-weight="bold" text-anchor="middle">r2</text>
+  <rect x="550" y="905" width="276" height="129" rx="8" fill="#F3F7FA" stroke="#294D69" stroke-width="2.7" />
+  <text x="688.0" y="946.08" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#294D69" font-weight="bold" text-anchor="middle">Immediate gen.</text>
+  <text x="688.0" y="976.54" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">I  S  B  U  J</text>
+  <text x="688.0" y="1008.54" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">sign extend to 32</text>
+  <rect x="550" y="1082" width="276" height="143" rx="8" fill="#F0ECFA" stroke="#69449E" stroke-width="2.7" />
+  <text x="688.0" y="1130.42" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#69449E" font-weight="bold" text-anchor="middle">Decoder</text>
+  <text x="688.0" y="1160.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">opcode / f3 / f7</text>
+  <text x="688.0" y="1192.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">use1, use2, ctrl</text>
+  <polyline points="689,1082 689,1040" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="689,1034 695.6,1048 682.4,1048" fill="#69449E" />
+  <rect x="719.43798828125" y="1045" width="89.1240234375" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="764" y="1065.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">imm_sel</text>
+  <text x="518" y="1020.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">insn</text>
+  <polyline points="826,687 868,687" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="874,687 859.6,693.6 859.6,680.4" fill="#294D69" />
+  <polyline points="826,800 868,800" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="874,800 859.6,806.6 859.6,793.4" fill="#294D69" />
+  <polyline points="826,973 868,973" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="874,973 859.6,979.6 859.6,966.4" fill="#294D69" />
+  <polyline points="918,687 975,687" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="981,687 966.6,693.6 966.6,680.4" fill="#294D69" />
+  <polyline points="918,800 975,800" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="981,800 966.6,806.6 966.6,793.4" fill="#294D69" />
+  <polyline points="918,973 933,973 933,918 1172,918" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1178,918 1163.6,924.6 1163.6,911.4" fill="#294D69" />
+  <rect x="1004.505859375" y="904" width="48.98828125" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1029" y="924.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">imm</text>
+  <rect x="981" y="661" width="105" height="107" rx="8" fill="#DEF3ED" stroke="#006F66" stroke-width="2.7" />
+  <text x="1033.5" y="706.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#006F66" font-weight="bold" text-anchor="middle">Fwd A</text>
+  <text x="1033.5" y="736.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">0 1 2</text>
+  <polyline points="1086,718 1172,718" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1178,718 1163.6,724.6 1163.6,711.4" fill="#294D69" />
+  <rect x="981" y="774" width="105" height="107" rx="8" fill="#DEF3ED" stroke="#006F66" stroke-width="2.7" />
+  <text x="1033.5" y="819.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#006F66" font-weight="bold" text-anchor="middle">Fwd B</text>
+  <text x="1033.5" y="849.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">0 1 2</text>
+  <polyline points="1086,830 1172,830" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1178,830 1163.6,836.6 1163.6,823.4" fill="#294D69" />
+  <text x="1034" y="634.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">fwdA / fwdB</text>
+  <rect x="1178" y="563" width="120" height="203" rx="8" fill="#FFFFFF" stroke="#294D69" stroke-width="2.7" />
+  <text x="1238.0" y="619.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#294D69" font-weight="bold" text-anchor="middle">srcA</text>
+  <text x="1238.0" y="654.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">PC</text>
+  <text x="1238.0" y="689.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">zero</text>
+  <text x="1238.0" y="724.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">A</text>
+  <rect x="1178" y="796" width="120" height="151" rx="8" fill="#FFFFFF" stroke="#294D69" stroke-width="2.7" />
+  <text x="1238.0" y="846.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#294D69" font-weight="bold" text-anchor="middle">srcB</text>
+  <text x="1238.0" y="878.54" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">B</text>
+  <text x="1238.0" y="911.54" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">imm</text>
+  <polyline points="1298,728 1342,728" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1348,728 1333.6,734.6 1333.6,721.4" fill="#294D69" />
+  <polyline points="1298,830 1342,830" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1348,830 1333.6,836.6 1333.6,823.4" fill="#294D69" />
+  <polyline points="1112,718 1112,1064 1172,1064" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1178,1064 1163.6,1070.6 1163.6,1057.4" fill="#294D69" />
+  <polyline points="1140,830 1140,1106 1172,1106" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1178,1106 1163.6,1112.6 1163.6,1099.4" fill="#294D69" />
+  <polyline points="1112,974 1342,974" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1348,974 1333.6,980.6 1333.6,967.4" fill="#294D69" />
+  <polyline points="1140,1016 1342,1016" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1348,1016 1333.6,1022.6 1333.6,1009.4" fill="#294D69" />
+  <polyline points="1140,1106 1140,1146 1614,1146" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1620,1146 1605.6,1152.6 1605.6,1139.4" fill="#294D69" />
+  <ellipse cx="1112.0" cy="718.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <ellipse cx="1140.0" cy="830.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <ellipse cx="1112.0" cy="974.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <ellipse cx="1140.0" cy="1016.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <ellipse cx="1140.0" cy="1106.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <rect x="1266.7685546875" y="1132" width="120.462890625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1327" y="1152.08" font-family="Consolas, monospace" font-size="19" fill="#294D69" font-weight="bold" text-anchor="middle">B to store</text>
+  <rect x="1178" y="1038" width="120" height="90" rx="8" fill="#FFF0E3" stroke="#AE450D" stroke-width="2.7" />
+  <text x="1238.0" y="1076.05" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#AE450D" font-weight="bold" text-anchor="middle">Compare</text>
+  <text x="1238.0" y="1103.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">A vs B</text>
+  <polyline points="1298,1083 1322,1083 1322,609 1342,609" fill="none" stroke="#AE450D" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1348,609 1334,615.6 1334,602.4" fill="#AE450D" />
+  <rect x="1348" y="550" width="256" height="109" rx="8" fill="#FFF0E3" stroke="#AE450D" stroke-width="2.7" />
+  <text x="1476.0" y="582.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#AE450D" font-weight="bold" text-anchor="middle">Target + faults</text>
+  <text x="1476.0" y="611.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">JALR clears bit 0</text>
+  <text x="1476.0" y="641.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">flow / exc / align</text>
+  <rect x="1348" y="685" width="146" height="184" rx="8" fill="#E8F2F8" stroke="#294D69" stroke-width="2.7" />
+  <text x="1421.0" y="734.79" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#294D69" font-weight="bold" text-anchor="middle">ALU</text>
+  <text x="1421.0" y="766.54" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">alu_op</text>
+  <text x="1421.0" y="801.54" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">address</text>
+  <text x="1421.0" y="836.54" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">or value</text>
+  <rect x="1348" y="938" width="146" height="119" rx="8" fill="#E8F2F8" stroke="#294D69" stroke-width="2.7" />
+  <text x="1421.0" y="974.73" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#294D69" font-weight="bold" text-anchor="middle">Mul / div</text>
+  <text x="1421.0" y="1003.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">m_op</text>
+  <text x="1421.0" y="1034.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">1 cycle</text>
+  <polyline points="1494,777 1534,777" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1540,777 1525.6,783.6 1525.6,770.4" fill="#294D69" />
+  <polyline points="1517,777 1517,665" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1517,659 1523.6,673.4 1510.4,673.4" fill="#294D69" />
+  <ellipse cx="1517.0" cy="777.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <polyline points="1494,995 1534,995" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1540,995 1525.6,1001.6 1525.6,988.4" fill="#294D69" />
+  <rect x="1540" y="731" width="64" height="300" rx="8" fill="#FFFFFF" stroke="#294D69" stroke-width="2.7" />
+  <text x="1572.0" y="832.2" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#294D69" font-weight="bold" text-anchor="middle">is_m</text>
+  <text x="1572.0" y="888.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">0</text>
+  <text x="1572.0" y="944.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">1</text>
+  <polyline points="1604,891 1614,891" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1620,891 1605.6,897.6 1605.6,884.4" fill="#294D69" />
+  <polyline points="826,1197 868,1197" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="874,1197 860,1203.6 860,1190.4" fill="#69449E" />
+  <polyline points="918,1197 1614,1197" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1620,1197 1606,1203.6 1606,1190.4" fill="#69449E" />
+  <polyline points="1664,1197 2020,1197" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="2026,1197 2012,1203.6 2012,1190.4" fill="#69449E" />
+  <polyline points="2070,1197 2220,1197" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polyline points="1220,1197 1220,1134" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1220,1128 1226.6,1142 1213.4,1142" fill="#69449E" />
+  <polyline points="1160,1197 1160,746 1172,746" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1178,746 1164,752.6 1164,739.4" fill="#69449E" />
+  <polyline points="1160,889 1172,889" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1178,889 1164,895.6 1164,882.4" fill="#69449E" />
+  <ellipse cx="1160.0" cy="889.0" rx="4.5" ry="4.5" fill="#69449E" stroke="none" stroke-width="2" />
+  <polyline points="1421,1107 1509,1107 1509,903 1421,903 1421,875" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1421,869 1427.6,883 1414.4,883" fill="#69449E" />
+  <polyline points="1421,1197 1421,1063" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1421,1057 1427.6,1071 1414.4,1071" fill="#69449E" />
+  <polyline points="1572,1197 1572,1037" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1572,1031 1578.6,1045 1565.4,1045" fill="#69449E" />
+  <ellipse cx="1160.0" cy="1197.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <ellipse cx="1220.0" cy="1197.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <ellipse cx="1421.0" cy="1197.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <ellipse cx="1572.0" cy="1197.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <ellipse cx="1421.0" cy="1107.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <rect x="978.99169921875" y="1183" width="110.0166015625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1034" y="1203.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">ctrl + rd</text>
+  <polyline points="1664,891 1704,891 1704,849 1744,849" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1750,849 1735.6,855.6 1735.6,842.4" fill="#294D69" />
+  <polyline points="1704,891 1704,998 2020,998" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2026,998 2011.6,1004.6 2011.6,991.4" fill="#294D69" />
+  <ellipse cx="1704.0" cy="891.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <polyline points="1664,1146 1728,1146 1728,1110 1744,1110" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1750,1110 1735.6,1116.6 1735.6,1103.4" fill="#294D69" />
+  <rect x="1750" y="810" width="218" height="158" rx="8" fill="#E8F2F8" stroke="#294D69" stroke-width="2.7" />
+  <text x="1859.0" y="850.26" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#294D69" font-weight="bold" text-anchor="middle">Data RAM</text>
+  <text x="1859.0" y="879.72" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">addr = result</text>
+  <text x="1859.0" y="911.72" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">read / write</text>
+  <text x="1859.0" y="943.72" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">32-bit word</text>
+  <rect x="1750" y="626" width="218" height="126" rx="8" fill="#F3F7FA" stroke="#294D69" stroke-width="2.7" />
+  <text x="1859.0" y="666.23" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#294D69" font-weight="bold" text-anchor="middle">Load align</text>
+  <text x="1859.0" y="695.72" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">signed / unsigned</text>
+  <text x="1859.0" y="726.72" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">extend to 32</text>
+  <polyline points="1704,849 1704,706 1744,706" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1750,706 1735.6,712.6 1735.6,699.4" fill="#294D69" />
+  <ellipse cx="1704.0" cy="849.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <text x="1708" y="668.08" font-family="Consolas, monospace" font-size="19" fill="#294D69" font-weight="bold" text-anchor="middle">[1:0]</text>
+  <rect x="1750" y="1030" width="218" height="129" rx="8" fill="#F3F7FA" stroke="#294D69" stroke-width="2.7" />
+  <text x="1859.0" y="1071.73" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#294D69" font-weight="bold" text-anchor="middle">Store align</text>
+  <text x="1859.0" y="1101.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">SB / SH / SW</text>
+  <text x="1859.0" y="1132.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">data + mask[3:0]</text>
+  <polyline points="1860,810 1860,758" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1860,752 1866.6,766.4 1853.4,766.4" fill="#294D69" />
+  <polyline points="1860,1030 1860,974" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1860,968 1866.6,982.4 1853.4,982.4" fill="#294D69" />
+  <polyline points="1968,686 2020,686" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2026,686 2011.6,692.6 2011.6,679.4" fill="#294D69" />
+  <rect x="1753.01171875" y="984" width="81.9765625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1794" y="1004.4" font-family="Consolas, monospace" font-size="20" fill="#294D69" font-weight="bold" text-anchor="middle">result</text>
+  <polyline points="1915,1197 1915,1165" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1915,1159 1921.6,1173 1908.4,1173" fill="#69449E" />
+  <ellipse cx="1915.0" cy="1197.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <polyline points="1988,1197 1988,725 1974,725" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1968,725 1982,718.4 1982,731.6" fill="#69449E" />
+  <ellipse cx="1988.0" cy="1197.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <polyline points="1988,913 1974,913" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1968,913 1982,906.4 1982,919.6" fill="#69449E" />
+  <ellipse cx="1988.0" cy="913.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <rect x="1708.525390625" y="1183" width="158.94921875" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1788" y="1203.4" font-family="Consolas, monospace" font-size="20" fill="#69449E" font-weight="bold" text-anchor="middle">MEM + WB + rd</text>
+  <polyline points="2003,519 2003,1298 1974,1298" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1968,1298 1982.4,1291.4 1982.4,1304.6" fill="#294D69" />
+  <ellipse cx="2003.0" cy="519.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <polyline points="1704,998 1704,1272 1744,1272" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1750,1272 1735.6,1278.6 1735.6,1265.4" fill="#294D69" />
+  <ellipse cx="1704.0" cy="998.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <polyline points="1704,1053 1744,1053" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="1750,1053 1735.6,1059.6 1735.6,1046.4" fill="#294D69" />
+  <ellipse cx="1704.0" cy="1053.0" rx="5.8" ry="5.8" fill="#294D69" stroke="none" stroke-width="2" />
+  <rect x="1750" y="1237" width="218" height="107" rx="8" fill="#DEF3ED" stroke="#006F66" stroke-width="2.7" />
+  <text x="1859.0" y="1269.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#006F66" font-weight="bold" text-anchor="middle">MEM bypass</text>
+  <text x="1859.0" y="1296.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">pc4 or result</text>
+  <text x="1859.0" y="1325.9" font-family="Consolas, monospace" font-size="20" fill="#122D46" font-weight="normal" text-anchor="middle">exclude loads</text>
+  <polyline points="1915,1197 1915,1231" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1915,1237 1908.4,1223 1921.6,1223" fill="#69449E" />
+  <polyline points="1750,1313 945,1313 945,717 975,717" fill="none" stroke="#006F66" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="981,717 966,723.6 966,710.4" fill="#006F66" />
+  <polyline points="945,830 975,830" fill="none" stroke="#006F66" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="981,830 966,836.6 966,823.4" fill="#006F66" />
+  <ellipse cx="945.0" cy="830.0" rx="5.8" ry="5.8" fill="#006F66" stroke="none" stroke-width="2" />
+  <rect x="1198.9951171875" y="1299" width="270.009765625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1334" y="1320.04" font-family="Consolas, monospace" font-size="22" fill="#006F66" font-weight="bold" text-anchor="middle">1   /   mem_fwd[31:0]</text>
+  <polyline points="2070,686 2138,686" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2144,686 2129.6,692.6 2129.6,679.4" fill="#294D69" />
+  <polyline points="2070,998 2104,998 2104,789 2138,789" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2144,789 2129.6,795.6 2129.6,782.4" fill="#294D69" />
+  <rect x="2144" y="480" width="136" height="346" rx="8" fill="#FFFFFF" stroke="#294D69" stroke-width="2.7" />
+  <text x="2212.0" y="574.92" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#294D69" font-weight="bold" text-anchor="middle">WB</text>
+  <text x="2212.0" y="631.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">2  pc4</text>
+  <text x="2212.0" y="689.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">1  load</text>
+  <text x="2212.0" y="747.04" font-family="Consolas, monospace" font-size="22" fill="#122D46" font-weight="normal" text-anchor="middle">0  EX</text>
+  <polyline points="2280,686 2312,686 2312,911 2220,911 2220,943" fill="none" stroke="#294D69" stroke-width="3.4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="2220,949 2213.4,934.6 2226.6,934.6" fill="#294D69" />
+  <rect x="2144" y="949" width="136" height="176" rx="8" fill="#DEF3ED" stroke="#006F66" stroke-width="2.7" />
+  <text x="2212.0" y="995.73" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#006F66" font-weight="bold" text-anchor="middle">Write</text>
+  <text x="2212.0" y="1027.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">valid</text>
+  <text x="2212.0" y="1060.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">reg_we</text>
+  <text x="2212.0" y="1093.22" font-family="Consolas, monospace" font-size="21" fill="#122D46" font-weight="normal" text-anchor="middle">rd != 0</text>
+  <polyline points="2220,1197 2220,1131" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="2220,1125 2226.6,1139 2213.4,1139" fill="#69449E" />
+  <polyline points="2124,1197 2124,868 2212,868 2212,832" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="2212,826 2218.6,840 2205.4,840" fill="#69449E" />
+  <ellipse cx="2124.0" cy="1197.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <rect x="2172.6611328125" y="854" width="78.677734375" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="2212" y="874.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">wb_sel</text>
+  <rect x="2170.58935546875" y="1183" width="96.8212890625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="2219" y="1203.72" font-family="Consolas, monospace" font-size="21" fill="#69449E" font-weight="bold" text-anchor="middle">WB + rd</text>
+  <polyline points="2312,911 2312,1371 964,1371 964,749 975,749" fill="none" stroke="#006F66" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="981,749 966,755.6 966,742.4" fill="#006F66" />
+  <polyline points="964,861 975,861" fill="none" stroke="#006F66" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" />
+  <polygon points="981,861 966,867.6 966,854.4" fill="#006F66" />
+  <ellipse cx="964.0" cy="861.0" rx="5.8" ry="5.8" fill="#006F66" stroke="none" stroke-width="2" />
+  <ellipse cx="2312.0" cy="911.0" rx="5.8" ry="5.8" fill="#006F66" stroke="none" stroke-width="2" />
+  <rect x="1164.9951171875" y="1357" width="270.009765625" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="1300" y="1378.04" font-family="Consolas, monospace" font-size="22" fill="#006F66" font-weight="bold" text-anchor="middle">2   /   wb_data[31:0]</text>
+  <rect x="60" y="1418" width="758" height="163" rx="8" fill="#F0ECFA" stroke="none" stroke-width="2" />
+  <text x="83" y="1458.92" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#69449E" font-weight="bold" text-anchor="start">Load-use interlock</text>
+  <text x="83" y="1497.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">Compare EX load rd with used ID sources.</text>
+  <text x="83" y="1530.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">On a hit, hold PC and IF/ID for one cycle.</text>
+  <text x="83" y="1563.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">Clear ID/EX.V to insert a bubble.</text>
+  <rect x="838" y="1418" width="682" height="163" rx="8" fill="#DEF3ED" stroke="none" stroke-width="2" />
+  <text x="861" y="1458.92" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#006F66" font-weight="bold" text-anchor="start">Forwarding control</text>
+  <text x="861" y="1497.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">Compare EX rs1/rs2 with MEM and WB rd.</text>
+  <text x="861" y="1530.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">Select 1 before 2, else 0 for the ID value.</text>
+  <text x="861" y="1563.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">Drive fwdA[1:0] and fwdB[1:0] independently.</text>
+  <rect x="1540" y="1418" width="800" height="163" rx="8" fill="#FFF0E3" stroke="none" stroke-width="2" />
+  <text x="1563" y="1458.92" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#AE450D" font-weight="bold" text-anchor="start">Redirect and exception control</text>
+  <text x="1563" y="1497.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">On redirect, kill IF/ID and ID/EX. Keep the link.</text>
+  <text x="1563" y="1530.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">On EX fault, also cancel EX/MEM input.</text>
+  <text x="1563" y="1563.89" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#122D46" font-weight="normal" text-anchor="start">Latch trap_pc and trap_cause. Drain older work.</text>
+  <polyline points="235,1418 235,1217" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="235,1211 241.6,1225 228.4,1225" fill="#69449E" />
+  <rect x="163.49755859375" y="1340" width="143.0048828125" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="235" y="1360.72" font-family="Consolas, monospace" font-size="21" fill="#69449E" font-weight="bold" text-anchor="middle">hold / kill</text>
+  <polyline points="235,1288 850,1288 850,1116 868,1116" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="874,1116 860,1122.6 860,1109.4" fill="#69449E" />
+  <ellipse cx="235.0" cy="1288.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <rect x="424.525390625" y="1274" width="158.94921875" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="504" y="1294.4" font-family="Consolas, monospace" font-size="20" fill="#69449E" font-weight="bold" text-anchor="middle">bubble / kill</text>
+  <polyline points="642,1225 642,1412" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="642,1418 635.4,1404 648.6,1404" fill="#69449E" />
+  <rect x="563.54541015625" y="1340" width="130.9091796875" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="629" y="1360.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">rs1/2 + use</text>
+  <polyline points="896,1243 896,1330 757,1330 757,1412" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="757,1418 750.4,1404 763.6,1404" fill="#69449E" />
+  <text x="828" y="1313.76" font-family="Consolas, monospace" font-size="18" fill="#69449E" font-weight="bold" text-anchor="middle">EX load, rd</text>
+  <polyline points="896,1330 896,1412" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="896,1418 889.4,1404 902.6,1404" fill="#69449E" />
+  <ellipse cx="896.0" cy="1330.0" rx="5.0" ry="5.0" fill="#69449E" stroke="none" stroke-width="2" />
+  <polyline points="1100,1418 1100,748 1092,748" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1086,748 1100,741.4 1100,754.6" fill="#69449E" />
+  <polyline points="1100,857 1092,857" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1086,857 1100,850.4 1100,863.6" fill="#69449E" />
+  <ellipse cx="1100.0" cy="857.0" rx="4.5" ry="4.5" fill="#69449E" stroke="none" stroke-width="2" />
+  <polyline points="1642,1243 1642,1276 1497,1276 1497,1412" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1497,1418 1490.4,1404 1503.6,1404" fill="#69449E" />
+  <polyline points="2048,1243 2048,1356 1475,1356 1475,1412" fill="none" stroke="#69449E" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1475,1418 1468.4,1404 1481.6,1404" fill="#69449E" />
+  <text x="2109" y="1300.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">WB tag</text>
+  <text x="1553" y="1264.08" font-family="Consolas, monospace" font-size="19" fill="#69449E" font-weight="bold" text-anchor="middle">MEM tag</text>
+  <polyline points="1604,611 1611,611 1611,1072 1596,1072 1596,1412" fill="none" stroke="#AE450D" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1596,1418 1589.4,1404 1602.6,1404" fill="#AE450D" />
+  <polyline points="1556,1418 1556,1396 481,1396 481,1412" fill="none" stroke="#AE450D" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="481,1418 474.4,1404 487.6,1404" fill="#AE450D" />
+  <rect x="491.322265625" y="1382" width="141.35546875" height="28" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2" />
+  <text x="562" y="1402.08" font-family="Consolas, monospace" font-size="19" fill="#AE450D" font-weight="bold" text-anchor="middle">flush / halt</text>
+  <polyline points="1596,1117 1614,1117" fill="none" stroke="#AE450D" stroke-width="3" stroke-dasharray="10 7" stroke-linejoin="round" />
+  <polygon points="1620,1117 1606,1123.6 1606,1110.4" fill="#AE450D" />
+  <ellipse cx="1596.0" cy="1117.0" rx="4.0" ry="4.0" fill="#AE450D" stroke="none" stroke-width="2" />
+  <polyline points="60,1609 2340,1609" fill="none" stroke="#D4E1E8" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" />
+  <text x="60" y="1655.55" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#486478" font-weight="normal" text-anchor="start">Data buses are 32 bits unless marked. Dots join wires. Rising clock edges update all four banks. V = valid. Control fields and enables appear on pp. 5-6.</text>
+  <text x="2340" y="1655.36" font-family="Consolas, monospace" font-size="23" fill="#122D46" font-weight="bold" text-anchor="end">04    /    08</text>
+</svg>

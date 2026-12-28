@@ -1,0 +1,49 @@
+mnemonic,format,opcode[6:0],opcode_hex,funct3,fixed[31:25],mask,match,"effect (A=rs1 value, B=rs2 value)"
+ADD,R,0b0110011,0x33,0b000,0b0000000,0xFE00707F,0x00000033,rd = A + B
+SUB,R,0b0110011,0x33,0b000,0b0100000,0xFE00707F,0x40000033,rd = A - B
+SLL,R,0b0110011,0x33,0b001,0b0000000,0xFE00707F,0x00001033,"rd = A shifted left by B[4:0], filling with zeros"
+SLT,R,0b0110011,0x33,0b010,0b0000000,0xFE00707F,0x00002033,"rd = 1 if signed A < signed B, else 0"
+SLTU,R,0b0110011,0x33,0b011,0b0000000,0xFE00707F,0x00003033,"rd = 1 if unsigned A < unsigned B, else 0"
+XOR,R,0b0110011,0x33,0b100,0b0000000,0xFE00707F,0x00004033,rd = A XOR B
+SRL,R,0b0110011,0x33,0b101,0b0000000,0xFE00707F,0x00005033,"rd = A shifted right by B[4:0], filling with zeros"
+SRA,R,0b0110011,0x33,0b101,0b0100000,0xFE00707F,0x40005033,"rd = A shifted right by B[4:0], copying the sign bit"
+OR,R,0b0110011,0x33,0b110,0b0000000,0xFE00707F,0x00006033,rd = A OR B
+AND,R,0b0110011,0x33,0b111,0b0000000,0xFE00707F,0x00007033,rd = A AND B
+ADDI,I,0b0010011,0x13,0b000,,0x0000707F,0x00000013,rd = A + imm
+SLTI,I,0b0010011,0x13,0b010,,0x0000707F,0x00002013,"rd = 1 if signed A < signed imm, else 0"
+SLTIU,I,0b0010011,0x13,0b011,,0x0000707F,0x00003013,"rd = 1 if unsigned A < unsigned sign-extended imm, else 0"
+XORI,I,0b0010011,0x13,0b100,,0x0000707F,0x00004013,rd = A XOR imm
+ORI,I,0b0010011,0x13,0b110,,0x0000707F,0x00006013,rd = A OR imm
+ANDI,I,0b0010011,0x13,0b111,,0x0000707F,0x00007013,rd = A AND imm
+SLLI,I,0b0010011,0x13,0b001,0b0000000,0xFE00707F,0x00001013,"rd = A shifted left by shamt, filling with zeros"
+SRLI,I,0b0010011,0x13,0b101,0b0000000,0xFE00707F,0x00005013,"rd = A shifted right by shamt, filling with zeros"
+SRAI,I,0b0010011,0x13,0b101,0b0100000,0xFE00707F,0x40005013,"rd = A shifted right by shamt, copying the sign bit"
+LB,I,0b0000011,0x03,0b000,,0x0000707F,0x00000003,rd = sign-extended byte read at A + imm
+LH,I,0b0000011,0x03,0b001,,0x0000707F,0x00001003,rd = sign-extended halfword read at A + imm
+LW,I,0b0000011,0x03,0b010,,0x0000707F,0x00002003,rd = 32-bit word read at A + imm
+LBU,I,0b0000011,0x03,0b100,,0x0000707F,0x00004003,rd = zero-extended byte read at A + imm
+LHU,I,0b0000011,0x03,0b101,,0x0000707F,0x00005003,rd = zero-extended halfword read at A + imm
+SB,S,0b0100011,0x23,0b000,,0x0000707F,0x00000023,Write B[7:0] at A + imm. Leave other bytes unchanged.
+SH,S,0b0100011,0x23,0b001,,0x0000707F,0x00001023,Write B[15:0] at A + imm. Leave other bytes unchanged.
+SW,S,0b0100011,0x23,0b010,,0x0000707F,0x00002023,Write B[31:0] at A + imm. Leave other bytes unchanged.
+BEQ,B,0b1100011,0x63,0b000,,0x0000707F,0x00000063,"If A = B, jump to pc + imm."
+BNE,B,0b1100011,0x63,0b001,,0x0000707F,0x00001063,"If A differs from B, jump to pc + imm."
+BLT,B,0b1100011,0x63,0b100,,0x0000707F,0x00004063,"If signed A < signed B, jump to pc + imm."
+BGE,B,0b1100011,0x63,0b101,,0x0000707F,0x00005063,"If signed A >= signed B, jump to pc + imm."
+BLTU,B,0b1100011,0x63,0b110,,0x0000707F,0x00006063,"If unsigned A < unsigned B, jump to pc + imm."
+BGEU,B,0b1100011,0x63,0b111,,0x0000707F,0x00007063,"If unsigned A >= unsigned B, jump to pc + imm."
+LUI,U,0b0110111,0x37,,,0x0000007F,0x00000037,rd = insn[31:12] followed by 12 zero bits
+AUIPC,U,0b0010111,0x17,,,0x0000007F,0x00000017,rd = pc + U-immediate
+JAL,J,0b1101111,0x6F,,,0x0000007F,0x0000006F,rd = pc + 4. Jump to pc + imm.
+JALR,I,0b1100111,0x67,0b000,,0x0000707F,0x00000067,rd = pc + 4. Jump to (A + imm) with bit 0 cleared.
+FENCE,I,0b0001111,0x0F,0b000,,0x0000707F,0x0000000F,Order the selected predecessor and successor accesses.
+ECALL,I,0b1110011,0x73,0b000,,0xFFFFFFFF,0x00000073,Request service by raising an environment-call exception.
+EBREAK,I,0b1110011,0x73,0b000,,0xFFFFFFFF,0x00100073,Raise a breakpoint exception in this lab environment.
+MUL,R,0b0110011,0x33,0b000,0b0000001,0xFE00707F,0x02000033,rd = low 32 bits of A x B
+MULH,R,0b0110011,0x33,0b001,0b0000001,0xFE00707F,0x02001033,rd = high 32 bits of signed A x signed B
+MULHSU,R,0b0110011,0x33,0b010,0b0000001,0xFE00707F,0x02002033,rd = high 32 bits of signed A x unsigned B
+MULHU,R,0b0110011,0x33,0b011,0b0000001,0xFE00707F,0x02003033,rd = high 32 bits of unsigned A x unsigned B
+DIV,R,0b0110011,0x33,0b100,0b0000001,0xFE00707F,0x02004033,"rd = signed quotient A / B, rounded toward zero"
+DIVU,R,0b0110011,0x33,0b101,0b0000001,0xFE00707F,0x02005033,"rd = unsigned quotient A / B, rounded down"
+REM,R,0b0110011,0x33,0b110,0b0000001,0xFE00707F,0x02006033,rd = signed remainder. A nonzero result has the sign of A.
+REMU,R,0b0110011,0x33,0b111,0b0000001,0xFE00707F,0x02007033,rd = unsigned remainder of A / B
